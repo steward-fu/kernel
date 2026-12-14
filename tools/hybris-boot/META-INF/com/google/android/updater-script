@@ -1,0 +1,36 @@
+ui_print("");
+ui_print("========================================");
+ui_print("Hybris Installer");
+ui_print("========================================");
+ui_print("      Device: moto_msm8960_jbbl");
+ui_print("     Version: 3.3.0.16");
+ui_print("       Image: sailfishos-moto_msm8960_jbbl-release-3.3.0.16-alpha-13.tar.bz2");
+ui_print("        Size: 325M");
+ui_print("  Partitions:");
+ui_print("    /boot -> /dev/block/platform/msm_sdcc.1/by-name/boot");
+ui_print("    /data -> /dev/block/platform/msm_sdcc.1/by-name/userdata");
+ui_print("========================================");
+ui_print("");
+
+assert(getprop("ro.product.device") == "moto_msm8960_jbbl" || getprop("ro.build.product") == "moto_msm8960_jbbl" || getprop("ro.product.device") == "moto_msm8960" || getprop("ro.build.product") == "moto_msm8960" || getprop("ro.product.device") == "xt901" || getprop("ro.build.product") == "xt901" || getprop("ro.product.device") == "solstice" || getprop("ro.build.product") == "solstice" || getprop("ro.product.device") == "xt905" || getprop("ro.build.product") == "xt905" || getprop("ro.product.device") == "smq_u" || getprop("ro.build.product") == "smq_u" || getprop("ro.product.device") == "scorpion_mini_u" || getprop("ro.build.product") == "scorpion_mini_u" || getprop("ro.product.device") == "xt907" || getprop("ro.build.product") == "xt907" || getprop("ro.product.device") == "scorpion_mini" || getprop("ro.build.product") == "scorpion_mini" || getprop("ro.product.device") == "xt925" || getprop("ro.build.product") == "xt925" || getprop("ro.product.device") == "vanquish_u" || getprop("ro.build.product") == "vanquish_u" || getprop("ro.product.device") == "xt926" || getprop("ro.build.product") == "xt926" || getprop("ro.product.device") == "vanquish" || getprop("ro.build.product") == "vanquish" || getprop("ro.product.device") == "mb886" || getprop("ro.build.product") == "mb886" || getprop("ro.product.device") == "qinara" || getprop("ro.build.product") == "qinara" || getprop("ro.product.device") == "xt897" || getprop("ro.build.product") == "xt897" || getprop("ro.product.device") == "asanti" || getprop("ro.build.product") == "asanti" || getprop("ro.product.device") == "xt897c" || getprop("ro.build.product") == "xt897c" || getprop("ro.product.device") == "asanti_c" || getprop("ro.build.product") == "asanti_c" || abort("This package is for device: moto_msm8960_jbbl,moto_msm8960,xt901,solstice,xt905,smq_u,scorpion_mini_u,xt907,scorpion_mini,xt925,vanquish_u,xt926,vanquish,mb886,qinara,xt897,asanti,xt897c,asanti_c; this device is " + getprop("ro.product.device") + "."););
+
+#ui_print("Device check succeeded, mounting filesystems ...");
+#mount("ext4", "EMMC", "/dev/block/platform/msm_sdcc.1/by-name/userdata", "/data");
+
+#ui_print("Copying filesystem archive ...");
+#package_extract_file("sailfishos-moto_msm8960_jbbl-release-3.3.0.16-alpha-13.tar.bz2", "/data/sailfishos-rootfs.tar.bz2");
+#ui_print("Copying installation script ...");
+#package_extract_file("updater-unpack.sh", "/tmp/updater-unpack.sh");
+
+#ui_print("Running installation script ...");
+#set_metadata("/tmp/updater-unpack.sh", "uid", 0, "gid", 0, "mode", 0755);
+#run_program("/tmp/updater-unpack.sh") == "0" || abort("Failed to extract filesystem!");
+
+ui_print("Flashing hybris-boot.img ...");
+package_extract_file("boot.img", "/dev/block/platform/msm_sdcc.1/by-name/boot");
+
+#ui_print("Unmounting filesystems ...");
+#unmount("/data");
+
+ui_print("Done!");
+
